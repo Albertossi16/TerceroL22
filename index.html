@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 22 – Sistemas de Numeración Posicional | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva de Matemáticas - Lección 22: Sistemas de Numeración Posicional para Tercero Básico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg: #f8f9fa;
+            --blanco: #fff;
+            --sombra: 0 8px 32px rgba(36, 75, 90, .12)
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .pres {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(60px);
+            overflow-y: auto
+        }
+
+        .slide::before,
+        .slide::after {
+            content: '';
+            flex: 1 1 auto;
+            min-height: 20px
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0)
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px)
+        }
+
+        .slide.exit-right {
+            opacity: 0;
+            transform: translateX(60px)
+        }
+
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+            transition: all .3s
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12)
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(.95)
+        }
+
+        .nav-left {
+            left: 18px
+        }
+
+        .nav-right {
+            right: 18px
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%)
+        }
+
+        .nav-arrow:disabled:hover {
+            background: var(--azul);
+            transform: translateY(-50%)
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100;
+            border-radius: 0 3px 0 0
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .7;
+            z-index: 100
+        }
+
+        h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 14px;
+            text-align: center
+        }
+
+        h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--naranja);
+            margin-bottom: 10px
+        }
+
+        p,
+        .desc {
+            font-size: 1.1em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 700px
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--sombra);
+            max-width: 800px;
+            width: 100%
+        }
+
+        .hl-orange {
+            background: linear-gradient(135deg, var(--naranja), var(--rojo));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 550px;
+            box-shadow: 0 4px 20px rgba(219, 96, 21, .3)
+        }
+
+        .hl-blue {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 550px
+        }
+
+        .obj-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .obj-list li {
+            padding: 12px 18px;
+            margin: 8px 0;
+            background: var(--bg);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05em;
+            color: var(--azul);
+            transition: transform .2s
+        }
+
+        .obj-list li:hover {
+            transform: translateX(6px)
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center
+        }
+
+        .anim-float {
+            animation: floaty 3s ease-in-out infinite
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) }
+            50% { transform: translateY(-8px) }
+        }
+
+        .anim-pulse {
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) }
+            50% { transform: scale(1.04) }
+        }
+
+        table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table.custom-table thead tr {
+            background-color: var(--azul);
+            color: var(--blanco);
+        }
+
+        table.custom-table th, table.custom-table td {
+            padding: 12px 15px;
+        }
+
+        table.custom-table tbody tr {
+            border-bottom: 1px solid #dddddd;
+            background-color: var(--blanco);
+        }
+
+        table.custom-table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+
+        table.custom-table tbody tr:last-of-type {
+            border-bottom: 2px solid var(--azul);
+        }
+
+        .math-box {
+            background: var(--bg);
+            border: 2px dashed var(--amarillo);
+            padding: 16px;
+            border-radius: 12px;
+            margin: 15px auto;
+            max-width: 600px;
+            font-family: 'Cambria Math', monospace;
+            font-size: 1.3em;
+            text-align: center;
+            color: var(--azul);
+        }
+
+        .division-step {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px 0;
+            font-family: 'Cambria Math', monospace;
+            font-size: 1.2em;
+        }
+
+        .division-step span {
+            display: inline-block;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .remainder {
+            color: var(--rojo);
+            font-weight: bold;
+            background: #fde8e8;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 10px;
+        }
+
+        /* Actividades / Quizzes */
+        .qbox {
+            max-width: 650px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .q-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px
+        }
+
+        .q-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            margin-bottom: 12px;
+            text-align: center
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .q-btn {
+            background: var(--blanco);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            font-family: inherit
+        }
+
+        .q-btn:hover:not(:disabled) {
+            border-color: var(--naranja);
+            background: #fff8f0
+        }
+
+        .q-btn.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+            font-weight: 600
+        }
+
+        .q-btn.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .q-fb {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .95em;
+            display: none;
+            text-align: center
+        }
+
+        .q-fb.show {
+            display: block
+        }
+
+        .q-fb.good {
+            background: #e6f9ee;
+            color: #1a6b3a;
+            border: 1px solid #b2e4c8
+        }
+
+        .q-fb.bad {
+            background: #fde8e8;
+            color: var(--rojo);
+            border: 1px solid #f5c2c2
+        }
+
+        .retry {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 24px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: .95em;
+            font-weight: 600;
+            font-family: inherit
+        }
+
+        .retry:hover {
+            background: var(--rojo)
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-btn {
+            background: var(--azul);
+            color: var(--blanco);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .game-btn:hover {
+            background: var(--naranja);
+            transform: scale(1.05);
+        }
+        
+        .bit-box {
+            display: inline-block;
+            width: 60px;
+            height: 80px;
+            background: var(--blanco);
+            border: 3px solid var(--azul);
+            border-radius: 10px;
+            margin: 0 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        
+        .bit-box .bit-val {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--rojo);
+            line-height: 50px;
+        }
+        
+        .bit-box .bit-pow {
+            background: var(--azul);
+            color: var(--blanco);
+            font-size: 0.9em;
+            height: 24px;
+            line-height: 24px;
+            border-radius: 0 0 6px 6px;
+        }
+        
+        .bit-box.active {
+            background: var(--amarillo);
+            border-color: var(--naranja);
+        }
+
+        .input-text {
+            padding: 10px;
+            font-size: 1.2em;
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            width: 80px;
+            text-align: center;
+            font-family: monospace;
+            margin: 5px;
+        }
+
+        .meta-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left
+        }
+
+        .meta-list li {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            font-size: 1.05em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        @media(max-width:700px) {
+            .slide { padding: 24px 50px }
+            h1 { font-size: 1.6em }
+            h2 { font-size: 1.3em }
+            .nav-arrow { width: 42px; height: 42px; font-size: 18px }
+            .nav-left { left: 6px }
+            .nav-right { right: 6px }
+            .card { padding: 20px; }
+            .bit-box { width: 45px; height: 60px; }
+            .bit-box .bit-val { font-size: 1.5em; line-height: 35px; }
+            .bit-box .bit-pow { font-size: 0.8em; height: 19px; line-height: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres" id="pres">
+
+        <!-- S1: Portada -->
+        <div class="slide active">
+            <div class="card" style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <div class="badge">Matemática · Tercero Básico · Lección 22</div>
+                <h1 style="color:#fff;margin-top:10px">Sistemas de Numeración<br>Posicional</h1>
+                
+                <div class="emoji-big anim-float" style="font-size:5em; margin: 20px 0;">💻🔟</div>
+
+                <p style="color:rgba(255,255,255,.9);font-size:1.15em;margin-top:20px; font-style: italic;">
+                    "Las computadoras utilizan un lenguaje basado únicamente en dos símbolos: 0 y 1."
+                </p>
+            </div>
+        </div>
+
+        <!-- S2: Objetivos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🎯</span>
+            <h2>Objetivos de Aprendizaje</h2>
+            <div class="card">
+                <ul class="obj-list" style="margin-top: 20px;">
+                    <li>✔ <strong>Comprender</strong> los sistemas posicionales.</li>
+                    <li>✔ <strong>Identificar</strong> diferentes bases numéricas.</li>
+                    <li>✔ <strong>Interpretar</strong> números binarios.</li>
+                    <li>✔ <strong>Convertir</strong> entre decimal y binario.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S3: Activación -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🧠</span>
+            <h2>Activación de Conocimientos Previos</h2>
+            <div class="card" style="text-align:left">
+                <h3 style="text-align: center;">Reflexiona:</h3>
+                <ul class="obj-list" style="margin-top:10px">
+                    <li>🔸 ¿Por qué usamos <strong>diez símbolos</strong> para contar?</li>
+                    <li>🔸 ¿Podríamos contar usando solamente <strong>dos símbolos</strong>?</li>
+                    <li>🔸 ¿Cómo entiende los números una computadora?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S4: Intro 1 -->
+        <div class="slide">
+            <span class="emoji-big">🔢</span>
+            <h2>¿Qué es un sistema de numeración?</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom: 20px;">
+                    Un <strong>sistema de numeración</strong> es un conjunto de símbolos y reglas que permiten representar cantidades.
+                </p>
+                <div class="hl-orange" style="max-width: 500px;">
+                    Los símbolos que usamos diariamente son: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+                </div>
+            </div>
+        </div>
+
+        <!-- S5: Intro 2 -->
+        <div class="slide">
+            <span class="emoji-big">📍</span>
+            <h2>¿Qué significa que sea posicional?</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom: 20px;">
+                    El valor de una cifra depende de dos cosas muy importantes:
+                </p>
+                <ul class="obj-list" style="margin-top: 20px;">
+                    <li>1️⃣ El <strong>símbolo</strong> utilizado.</li>
+                    <li>2️⃣ La <strong>posición</strong> que ocupa en el número.</li>
+                </ul>
+                <p style="margin-top: 20px; font-style: italic; color: #666;">
+                    No es lo mismo el "5" en 52 que el "5" en 25.
+                </p>
+            </div>
+        </div>
+
+        <!-- S6: Ejemplo en decimal -->
+        <div class="slide">
+            <span class="emoji-big">🔟</span>
+            <h2>Ejemplo en Decimal</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Veamos cómo funciona nuestro sistema con el número <strong>352</strong>:</p>
+                
+                <div class="math-box">
+                    <span style="font-size:2em; color:var(--rojo); font-weight:bold;">352</span><br><br>
+                    <div style="display:flex; justify-content:center; gap:30px;">
+                        <div>
+                            <strong>3</strong><br>
+                            <span style="font-size:0.7em; color:#666;">Centenas (10²)</span><br>
+                            3 × 100
+                        </div>
+                        <div>
+                            <strong>5</strong><br>
+                            <span style="font-size:0.7em; color:#666;">Decenas (10¹)</span><br>
+                            5 × 10
+                        </div>
+                        <div>
+                            <strong>2</strong><br>
+                            <span style="font-size:0.7em; color:#666;">Unidades (10⁰)</span><br>
+                            2 × 1
+                        </div>
+                    </div>
+                </div>
+                <p style="color:var(--azul);">¡Todo funciona gracias a las <strong>potencias de 10</strong>!</p>
+            </div>
+        </div>
+
+        <!-- S7: Sistemas Numéricos Más Importantes -->
+        <div class="slide">
+            <span class="emoji-big">🌐</span>
+            <h2>Sistemas Numéricos Más Importantes</h2>
+            <div class="card">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align:left;">
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--azul);">
+                        <h3 style="color:var(--azul); margin-bottom:5px;">🔹 Decimal</h3>
+                        <p><strong>Base:</strong> 10</p>
+                        <p><strong>Símbolos:</strong> 0–9</p>
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--naranja);">
+                        <h3 style="color:var(--naranja); margin-bottom:5px;">🔹 Binario</h3>
+                        <p><strong>Base:</strong> 2</p>
+                        <p><strong>Símbolos:</strong> 0 y 1</p>
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--amarillo);">
+                        <h3 style="color:#d49d00; margin-bottom:5px;">🔹 Octal</h3>
+                        <p><strong>Base:</strong> 8</p>
+                        <p><strong>Símbolos:</strong> 0–7</p>
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--rojo);">
+                        <h3 style="color:var(--rojo); margin-bottom:5px;">🔹 Hexadecimal</h3>
+                        <p><strong>Base:</strong> 16</p>
+                        <p><strong>Símbolos:</strong> 0–9 y A–F</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S8: Tabla Comparativa -->
+        <div class="slide">
+            <span class="emoji-big">📊</span>
+            <h2>Tabla Comparativa</h2>
+            <div class="card">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Sistema</th>
+                            <th>Base</th>
+                            <th>Símbolos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Decimal</strong></td>
+                            <td>10</td>
+                            <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Binario</strong></td>
+                            <td>2</td>
+                            <td>0, 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Octal</strong></td>
+                            <td>8</td>
+                            <td>0, 1, 2, 3, 4, 5, 6, 7</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hexadecimal</strong></td>
+                            <td>16</td>
+                            <td>0–9 y A, B, C, D, E, F</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- S9: Sistema Binario: Importancia -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">💻</span>
+            <h2>Sistema Binario: ¿Por qué es importante?</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom: 20px;">
+                    Las computadoras trabajan internamente utilizando únicamente <strong>dos estados eléctricos</strong>:
+                </p>
+                <div style="display:flex; justify-content:center; gap:40px; margin-bottom:20px;">
+                    <div style="text-align:center;">
+                        <span style="font-size:4em;">🟢</span>
+                        <h3 style="color:var(--azul);">Encendido</h3>
+                        <p style="font-size:1.5em; font-weight:bold; color:var(--naranja);">1</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <span style="font-size:4em;">⚫</span>
+                        <h3 style="color:var(--azul);">Apagado</h3>
+                        <p style="font-size:1.5em; font-weight:bold; color:var(--naranja);">0</p>
+                    </div>
+                </div>
+                <p style="color:#666;">Por eso, toda la información digital se representa con ceros y unos.</p>
+            </div>
+        </div>
+
+        <!-- S10: Potencias de 2 -->
+        <div class="slide">
+            <span class="emoji-big">📈</span>
+            <h2>Las Potencias de 2</h2>
+            <div class="card">
+                <p style="margin-bottom:15px;">Así como el decimal usa potencias de 10, el binario usa <strong>potencias de 2</strong>.</p>
+                
+                <table class="custom-table" style="max-width: 400px; margin: 0 auto;">
+                    <thead>
+                        <tr>
+                            <th>Potencia</th>
+                            <th>Valor Posicional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2⁶</td><td><strong>64</strong></td></tr>
+                        <tr><td>2⁵</td><td><strong>32</strong></td></tr>
+                        <tr><td>2⁴</td><td><strong>16</strong></td></tr>
+                        <tr><td>2³</td><td><strong>8</strong></td></tr>
+                        <tr><td>2²</td><td><strong>4</strong></td></tr>
+                        <tr><td>2¹</td><td><strong>2</strong></td></tr>
+                        <tr><td>2⁰</td><td><strong>1</strong></td></tr>
+                    </tbody>
+                </table>
+                <p style="color:var(--naranja); margin-top:15px; font-weight:bold;">¡Estas posiciones forman los números binarios!</p>
+            </div>
+        </div>
+
+        <!-- S11: Binario a Decimal 1 -->
+        <div class="slide">
+            <span class="emoji-big">🔄</span>
+            <h2>Conversión: Binario → Decimal (Ejemplo 1)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>1011₂</strong> a decimal:</p>
+                
+                <table class="custom-table" style="max-width: 500px; margin: 15px auto;">
+                    <thead>
+                        <tr>
+                            <th>Bit (Número)</th>
+                            <th>Potencia de 2</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="color:var(--naranja); font-weight:bold;">1</td><td>2³ = 8</td><td>1 × 8 = <strong>8</strong></td></tr>
+                        <tr><td style="color:var(--naranja); font-weight:bold;">0</td><td>2² = 4</td><td>0 × 4 = <strong>0</strong></td></tr>
+                        <tr><td style="color:var(--naranja); font-weight:bold;">1</td><td>2¹ = 2</td><td>1 × 2 = <strong>2</strong></td></tr>
+                        <tr><td style="color:var(--naranja); font-weight:bold;">1</td><td>2⁰ = 1</td><td>1 × 1 = <strong>1</strong></td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="math-box" style="margin-top:10px; padding:10px;">
+                    Sumar los valores: 8 + 0 + 2 + 1 = <strong style="color:var(--rojo);">11₁₀</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S12: Binario a Decimal 2 -->
+        <div class="slide">
+            <span class="emoji-big">🔄</span>
+            <h2>Conversión: Binario → Decimal (Ejemplo 2)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>11010₂</strong> a decimal:</p>
+                
+                <table class="custom-table" style="max-width: 500px; margin: 15px auto;">
+                    <thead>
+                        <tr>
+                            <th>Bit</th>
+                            <th>16</th>
+                            <th>8</th>
+                            <th>4</th>
+                            <th>2</th>
+                            <th>1</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:bold; color:var(--naranja);">Número</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:bold; color:var(--azul);">Sumar</td>
+                            <td>16</td>
+                            <td>+ 8</td>
+                            <td>+ 0</td>
+                            <td>+ 2</td>
+                            <td>+ 0</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="math-box" style="margin-top:10px; padding:10px;">
+                    Resultado: 16 + 8 + 2 = <strong style="color:var(--rojo);">26₁₀</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S13: Binario a Decimal 3 -->
+        <div class="slide">
+            <span class="emoji-big">🔄</span>
+            <h2>Conversión: Binario → Decimal (Ejemplo 3)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>101101₂</strong> a decimal:</p>
+                
+                <table class="custom-table" style="max-width: 600px; margin: 15px auto;">
+                    <thead>
+                        <tr>
+                            <th>32</th>
+                            <th>16</th>
+                            <th>8</th>
+                            <th>4</th>
+                            <th>2</th>
+                            <th>1</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="font-weight:bold; color:var(--naranja); font-size:1.2em;">
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td>0</td>
+                            <td>8</td>
+                            <td>4</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="math-box" style="margin-top:10px; padding:10px;">
+                    Suma: 32 + 8 + 4 + 1 = <strong style="color:var(--rojo);">45₁₀</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S14: Decimal a Binario -->
+        <div class="slide">
+            <span class="emoji-big">➗</span>
+            <h2>Conversión: Decimal → Binario (Método)</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom:20px;">Para convertir de decimal a binario, utilizamos <strong>divisiones sucesivas entre 2</strong>.</p>
+                
+                <ul class="obj-list">
+                    <li>🔹 <strong>Paso 1:</strong> Dividir el número decimal entre 2.</li>
+                    <li>🔹 <strong>Paso 2:</strong> Anotar el residuo (será 0 o 1).</li>
+                    <li>🔹 <strong>Paso 3:</strong> Dividir el cociente nuevamente entre 2.</li>
+                    <li>🔹 <strong>Paso 4:</strong> Repetir hasta que el cociente sea 0.</li>
+                    <li>🔹 <strong>Paso 5:</strong> Leer los residuos <strong>de abajo hacia arriba</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S15: Decimal a Binario 4 -->
+        <div class="slide">
+            <span class="emoji-big">📝</span>
+            <h2>Conversión: Decimal → Binario (Ejemplo 4)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>19₁₀</strong> a binario:</p>
+                
+                <div class="math-box" style="text-align:left; max-width:400px; font-size:1.1em;">
+                    <div class="division-step">19 ÷ 2 = 9 <span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">9 ÷ 2 = 4 &nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">4 ÷ 2 = 2 &nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">2 ÷ 2 = 1 &nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">1 ÷ 2 = 0 &nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                </div>
+                
+                <p style="color:var(--azul); margin-top:15px;">Leyendo de abajo hacia arriba:</p>
+                <div class="hl-orange" style="margin-top:10px; padding:10px;">
+                    <strong>10011₂</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S16: Decimal a Binario 5 -->
+        <div class="slide">
+            <span class="emoji-big">📝</span>
+            <h2>Conversión: Decimal → Binario (Ejemplo 5)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>37₁₀</strong> a binario:</p>
+                
+                <div class="math-box" style="text-align:left; max-width:400px; font-size:1.1em;">
+                    <div class="division-step">37 ÷ 2 = 18 <span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">18 ÷ 2 = 9 &nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">9 ÷ 2 = 4 &nbsp;&nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">4 ÷ 2 = 2 &nbsp;&nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">2 ÷ 2 = 1 &nbsp;&nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">1 ÷ 2 = 0 &nbsp;&nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                </div>
+                
+                <p style="color:var(--azul); margin-top:10px;">Resultado:</p>
+                <div class="hl-orange" style="margin-top:5px; padding:10px;">
+                    <strong>100101₂</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S17: Decimal a Binario 6 -->
+        <div class="slide">
+            <span class="emoji-big">📝</span>
+            <h2>Conversión: Decimal → Binario (Ejemplo 6)</h2>
+            <div class="card">
+                <p style="font-size:1.15em;">Convertir <strong>58₁₀</strong> a binario:</p>
+                
+                <div class="math-box" style="text-align:left; max-width:400px; font-size:1.1em;">
+                    <div class="division-step">58 ÷ 2 = 29 <span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">29 ÷ 2 = 14 <span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">14 ÷ 2 = 7 &nbsp;<span class="remainder">Residuo: 0</span> ⬆️</div>
+                    <div class="division-step">7 ÷ 2 = 3 &nbsp;&nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">3 ÷ 2 = 1 &nbsp;&nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                    <div class="division-step">1 ÷ 2 = 0 &nbsp;&nbsp;<span class="remainder">Residuo: 1</span> ⬆️</div>
+                </div>
+                
+                <p style="color:var(--azul); margin-top:10px;">Resultado:</p>
+                <div class="hl-orange" style="margin-top:5px; padding:10px;">
+                    <strong>111010₂</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S18: Verificación -->
+        <div class="slide">
+            <span class="emoji-big">🔍</span>
+            <h2>Verificación</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom:20px;">¿Cómo comprobamos si nuestra conversión 58₁₀ = 111010₂ está correcta?</p>
+                <p style="color:var(--azul); font-weight:bold;">¡Regresando a decimal con la suma de potencias!</p>
+                
+                <table class="custom-table" style="max-width: 500px; margin: 15px auto;">
+                    <thead>
+                        <tr><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr style="font-weight:bold; color:var(--naranja);">
+                            <td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td>
+                        </tr>
+                        <tr>
+                            <td>32</td><td>+ 16</td><td>+ 8</td><td>+ 0</td><td>+ 2</td><td>+ 0</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="math-box" style="margin-top:10px; padding:10px;">
+                    32 + 16 + 8 + 2 = <strong style="color:var(--rojo);">58</strong> ✅ ¡Correcto!
+                </div>
+            </div>
+        </div>
+
+        <!-- S19: Aplicación Tecnológica -->
+        <div class="slide">
+            <span class="emoji-big">📱</span>
+            <h2>Aplicación Tecnológica</h2>
+            <div class="card" style="text-align:left;">
+                <p style="font-size:1.15em; margin-bottom:20px; text-align:center;">El sistema binario es el "idioma" de la tecnología moderna.</p>
+                
+                <ul class="obj-list" style="max-width:700px;">
+                    <li>💻 <strong>Computadoras:</strong> Procesan todo (texto, imágenes, videos) convirtiéndolo primero en millones de ceros y unos.</li>
+                    <li>📱 <strong>Teléfonos:</strong> Tu música, mensajes y fotos están guardados internamente como secuencias binarias.</li>
+                    <li>💾 <strong>Memorias Digitales:</strong> Las memorias USB o SSD almacenan datos usando celdas microscópicas que pueden estar encendidas (1) o apagadas (0).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S20: Actividades Interactivas -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">✍️</span>
+            <h2>Actividades Interactivas</h2>
+            <div class="qbox" style="max-width: 700px;">
+                <!-- A1 -->
+                <div class="q-item">
+                    <div class="q-text">1. Convertir a decimal: <strong>1010₂</strong></div>
+                    <div class="q-opts" style="flex-direction:row; justify-content:center;">
+                        <button class="q-btn" onclick="checkQ(this,'a1',true)" style="width:100px; text-align:center;">10</button>
+                        <button class="q-btn" onclick="checkQ(this,'a1',false)" style="width:100px; text-align:center;">8</button>
+                        <button class="q-btn" onclick="checkQ(this,'a1',false)" style="width:100px; text-align:center;">12</button>
+                    </div>
+                    <div class="q-fb" id="a1_fb"></div>
+                </div>
+
+                <!-- A2 -->
+                <div class="q-item">
+                    <div class="q-text">2. Convertir a binario: <strong>14₁₀</strong></div>
+                    <div class="q-opts" style="flex-direction:row; justify-content:center;">
+                        <button class="q-btn" onclick="checkQ(this,'a2',false)" style="width:120px; text-align:center;">1010₂</button>
+                        <button class="q-btn" onclick="checkQ(this,'a2',true)" style="width:120px; text-align:center;">1110₂</button>
+                        <button class="q-btn" onclick="checkQ(this,'a2',false)" style="width:120px; text-align:center;">1100₂</button>
+                    </div>
+                    <div class="q-fb" id="a2_fb"></div>
+                </div>
+
+                <!-- A3 -->
+                <div class="q-item">
+                    <div class="q-text">3. Completar: ¿Cuál es el valor de <strong>2⁵</strong>?</div>
+                    <div class="q-opts" style="flex-direction:row; justify-content:center;">
+                        <button class="q-btn" onclick="checkQ(this,'a3',false)" style="width:100px; text-align:center;">16</button>
+                        <button class="q-btn" onclick="checkQ(this,'a3',false)" style="width:100px; text-align:center;">64</button>
+                        <button class="q-btn" onclick="checkQ(this,'a3',true)" style="width:100px; text-align:center;">32</button>
+                    </div>
+                    <div class="q-fb" id="a3_fb"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S21: Juego 1 -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">🎮</span>
+            <h2>Juego 1: Traductor Binario</h2>
+            <div class="card" style="text-align:center;">
+                <p>Selecciona el equivalente binario del siguiente número decimal:</p>
+                <div style="font-size:4em; color:var(--rojo); font-weight:bold; margin:20px 0;" id="j1-target">21</div>
+                
+                <div class="game-grid">
+                    <button class="game-btn" onclick="checkJ1(this, false)">11001₂</button>
+                    <button class="game-btn" onclick="checkJ1(this, true)">10101₂</button>
+                    <button class="game-btn" onclick="checkJ1(this, false)">10011₂</button>
+                </div>
+                <div id="j1_fb" class="q-fb" style="margin-top:20px; font-size:1.2em;"></div>
+                <button class="retry" id="j1_retry" onclick="resetJ1()" style="margin-top:20px;">🔄 Intentar otro número</button>
+            </div>
+        </div>
+
+        <!-- S22: Juego 2 -->
+        <div class="slide">
+            <span class="emoji-big">🕵️</span>
+            <h2>Juego 2: Descifra el Mensaje</h2>
+            <div class="card" style="text-align:center;">
+                <p style="margin-bottom:15px;">Cada letra tiene un código binario. Descifra la palabra oculta:</p>
+                
+                <table class="custom-table" style="max-width:500px; margin:0 auto; font-size:0.9em;">
+                    <tr>
+                        <td>A = 01000001</td>
+                        <td>H = 01001000</td>
+                        <td>L = 01001100</td>
+                        <td>O = 01001111</td>
+                    </tr>
+                </table>
+
+                <div style="margin:30px 0; font-family:monospace; font-size:1.2em; color:var(--azul);">
+                    <p style="margin-bottom:10px;">01001000 &nbsp; 01001111 &nbsp; 01001100 &nbsp; 01000001</p>
+                    <input type="text" maxlength="1" class="input-text" id="j2-1">
+                    <input type="text" maxlength="1" class="input-text" id="j2-2">
+                    <input type="text" maxlength="1" class="input-text" id="j2-3">
+                    <input type="text" maxlength="1" class="input-text" id="j2-4">
+                </div>
+                
+                <button class="game-btn" onclick="checkJ2()">Comprobar Mensaje</button>
+                <div id="j2_fb" class="q-fb" style="margin-top:20px; font-size:1.2em;"></div>
+            </div>
+        </div>
+
+        <!-- S23: Juego 3 -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">🧱</span>
+            <h2>Juego 3: Construye el Número</h2>
+            <div class="card" style="text-align:center;">
+                <p>Activa (1) o desactiva (0) los bits para sumar el número objetivo:</p>
+                <div style="font-size:3em; color:var(--azul); font-weight:bold; margin:15px 0;">Objetivo: <span id="j3-target">22</span></div>
+                
+                <div style="display:flex; justify-content:center; margin:20px 0; flex-wrap:wrap;">
+                    <div class="bit-box" onclick="toggleBit(this, 16)">
+                        <div class="bit-val">0</div>
+                        <div class="bit-pow">16</div>
+                    </div>
+                    <div class="bit-box" onclick="toggleBit(this, 8)">
+                        <div class="bit-val">0</div>
+                        <div class="bit-pow">8</div>
+                    </div>
+                    <div class="bit-box" onclick="toggleBit(this, 4)">
+                        <div class="bit-val">0</div>
+                        <div class="bit-pow">4</div>
+                    </div>
+                    <div class="bit-box" onclick="toggleBit(this, 2)">
+                        <div class="bit-val">0</div>
+                        <div class="bit-pow">2</div>
+                    </div>
+                    <div class="bit-box" onclick="toggleBit(this, 1)">
+                        <div class="bit-val">0</div>
+                        <div class="bit-pow">1</div>
+                    </div>
+                </div>
+
+                <div style="font-size:1.5em; margin-bottom:15px;">Suma Actual: <strong id="j3-sum" style="color:var(--naranja);">0</strong></div>
+                <div id="j3_fb" class="q-fb" style="margin-top:10px; font-size:1.2em;"></div>
+                <button class="retry" id="j3_retry" onclick="resetJ3()" style="margin-top:20px;">🔄 Intentar otro número</button>
+            </div>
+        </div>
+
+        <!-- S24: Juego 4 -->
+        <div class="slide">
+            <span class="emoji-big">🤖</span>
+            <h2>Juego 4: ¿Computadora o Humano?</h2>
+            <div class="card" style="text-align:center;">
+                <p>Observa el número y decide en qué sistema está escrito:</p>
+                <div style="font-size:4em; color:var(--rojo); font-weight:bold; margin:20px 0; font-family:monospace;" id="j4-num">10110</div>
+                
+                <div class="game-grid">
+                    <button class="game-btn" onclick="checkJ4(this, 'Decimal')">Decimal</button>
+                    <button class="game-btn" onclick="checkJ4(this, 'Binario')">Binario</button>
+                    <button class="game-btn" onclick="checkJ4(this, 'Hexadecimal')">Hexadecimal</button>
+                </div>
+                <div id="j4_fb" class="q-fb" style="margin-top:20px; font-size:1.2em;"></div>
+                <button class="retry" id="j4_retry" onclick="nextJ4()" style="margin-top:20px;">Siguiente Número ▶</button>
+            </div>
+        </div>
+
+        <!-- S25: Aplicación Práctica -->
+        <div class="slide">
+            <span class="emoji-big">🌍</span>
+            <h2>Aplicación Práctica en la Vida Real</h2>
+            <div class="card">
+                <p style="font-size:1.15em; margin-bottom:20px;">Los sistemas de numeración se usan todos los días en la tecnología:</p>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; text-align:left;">
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--azul);">
+                        <strong>💾 Almacenamiento</strong><br>
+                        Megabytes y Gigabytes se basan en potencias de 2 (1 KB = 1024 bytes).
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--naranja);">
+                        <strong>🎨 Códigos de Color</strong><br>
+                        Los colores en diseño web se escriben en Hexadecimal (ej. #db6015).
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--amarillo);">
+                        <strong>🎮 Videojuegos</strong><br>
+                        Las coordenadas y variables de los juegos se procesan en Binario.
+                    </div>
+                    <div style="background:var(--bg); padding:15px; border-radius:10px; border-left:4px solid var(--rojo);">
+                        <strong>🌐 Internet</strong><br>
+                        Las direcciones IP y conexiones de red viajan como impulsos binarios.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S26: Refuerzo -->
+        <div class="slide">
+            <span class="emoji-big anim-float">📚</span>
+            <h2>Refuerzo de Conceptos</h2>
+            <div class="qbox">
+                <div class="q-item">
+                    <div class="q-text">1. ¿Qué es una base en un sistema de numeración?</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,'r1',true)">a) La cantidad de símbolos distintos que utiliza.</button>
+                        <button class="q-btn" onclick="checkQ(this,'r1',false)">b) El número más grande que se puede escribir.</button>
+                    </div>
+                    <div class="q-fb" id="r1_fb"></div>
+                </div>
+                <div class="q-item">
+                    <div class="q-text">2. En un sistema posicional, el valor del símbolo depende de...</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,'r2',false)">a) Su tamaño visual.</button>
+                        <button class="q-btn" onclick="checkQ(this,'r2',true)">b) La posición que ocupa en la cifra.</button>
+                    </div>
+                    <div class="q-fb" id="r2_fb"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S27: Metacognición -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🤔</span>
+            <h2>Metacognición</h2>
+            <div class="card" style="text-align:left">
+                <ul class="meta-list" style="margin-top:10px">
+                    <li><span class="ic">🧠</span><span>¿Qué método de conversión entendí mejor?</span></li>
+                    <li><span class="ic">🔄</span><span>¿Qué conversión me resultó más sencilla, a binario o a decimal?</span></li>
+                    <li><span class="ic">💡</span><span>¿Cómo me ayudan las potencias de 2 a entender el binario?</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S28: Cierre -->
+        <div class="slide">
+            <div class="card" style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <span class="emoji-big anim-pulse" style="font-size:4em">🏆</span>
+                <h1 style="color:#fff;margin-top:10px">¡Excelente trabajo!</h1>
+
+                <p style="color:rgba(255,255,255,.95);font-size:1.2em;margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto;font-style:italic;">
+                    "¡Ahora puedes interpretar el lenguaje numérico que utilizan las computadoras!"
+                </p>
+
+                <div style="margin-top:30px; display:inline-block; background:var(--blanco); color:var(--azul); padding:15px 30px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.2);">
+                    <span style="font-size:2em;">💻</span><br>
+                    <strong style="font-size:1.2em;">Experto en Sistema Binario</strong>
+                </div>
+
+                <div style="margin-top:30px;padding:12px 28px;background:var(--amarillo);color:var(--azul);border-radius:14px;font-weight:700;font-size:1.1em;display:inline-block">
+                    COLEGIO ESCOLARIS — ¡SIGUE ADELANTE!
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <button class="nav-arrow nav-left" id="prevBtn" onclick="go(-1)" disabled>⬅️</button>
+    <button class="nav-arrow nav-right" id="nextBtn" onclick="go(1)">➡️</button>
+    <div class="progress-bar" id="progBar"></div>
+    <div class="slide-num" id="slideNum"></div>
+
+    <script>
+        // --- Navegación General ---
+        const slides = document.querySelectorAll('.slide');
+        let cur = 0;
+
+        function go(d) {
+            const n = cur + d;
+            if (n < 0 || n >= slides.length) return;
+
+            slides[cur].classList.remove('active');
+            slides[cur].classList.add(d > 0 ? 'exit-left' : 'exit-right');
+            setTimeout(function () { slides[cur - d] && slides[cur - d].classList.remove('exit-left', 'exit-right') }, 500);
+
+            cur = n;
+            slides[cur].classList.remove('exit-left', 'exit-right');
+            slides[cur].classList.add('active');
+            slides[cur].scrollTop = 0;
+            upNav();
+        }
+
+        function upNav() {
+            document.getElementById('prevBtn').disabled = cur === 0;
+            document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+            document.getElementById('progBar').style.width = (cur / (slides.length - 1) * 100) + '%';
+            document.getElementById('slideNum').textContent = (cur + 1) + ' / ' + slides.length;
+        }
+
+        upNav();
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') go(1);
+            if (e.key === 'ArrowLeft') go(-1);
+        });
+
+        // --- Quizzes Normales ---
+        function checkQ(btn, id, ok) {
+            var fb = document.getElementById(id + '_fb');
+            var item = btn.closest('.q-item') || btn.parentElement;
+            var btns = item.querySelectorAll('.q-btn');
+
+            btns.forEach(function (b) { b.disabled = true; });
+
+            if (ok) {
+                btn.classList.add('ok');
+                fb.textContent = '✅ ¡Correcto!';
+                fb.className = 'q-fb show good';
+            } else {
+                btn.classList.add('no');
+                fb.textContent = '❌ Incorrecto.';
+                fb.className = 'q-fb show bad';
+                setTimeout(() => {
+                    btns.forEach(function (b) { b.disabled = false; b.classList.remove('ok', 'no'); });
+                    fb.className = 'q-fb'; fb.textContent = '';
+                }, 2000);
+            }
+        }
+
+        // --- Juego 1: Traductor Binario ---
+        let j1_nums = [{d: 21, ans: true, opts: ["11001₂", "10101₂", "10011₂"]}, {d: 35, ans: true, opts: ["100011₂", "101100₂", "100101₂"]}, {d: 14, ans: true, opts: ["1110₂", "1010₂", "1100₂"]}];
+        let j1_cur = 0;
+
+        function checkJ1(btn, isCorrect) {
+            let fb = document.getElementById('j1_fb');
+            let btns = btn.parentElement.querySelectorAll('.game-btn');
+            btns.forEach(b => b.disabled = true);
+            
+            if(isCorrect || btn.textContent.replace("₂","") === j1_nums[j1_cur].ans_str) {
+                btn.style.background = "#2d8659";
+                fb.textContent = "✅ ¡Excelente traducción!";
+                fb.className = "q-fb show good";
+                document.getElementById('j1_retry').style.display = "block";
+            } else {
+                btn.style.background = "var(--rojo)";
+                fb.textContent = "❌ Intenta de nuevo.";
+                fb.className = "q-fb show bad";
+                setTimeout(() => {
+                    btns.forEach(b => {b.disabled = false; b.style.background="";});
+                    fb.className = "q-fb";
+                }, 1500);
+            }
+        }
+
+        function resetJ1() {
+            j1_cur = (j1_cur + 1) % j1_nums.length;
+            document.getElementById('j1-target').textContent = j1_nums[j1_cur].d;
+            let btns = document.querySelectorAll('#j1-target + .game-grid .game-btn');
+            
+            // Custom setup for cycling
+            if(j1_cur === 1) { // 35 -> 100011 (false), 101100 (false), 100101 (true)
+                btns[0].textContent = "100011₂"; btns[0].onclick = function(){checkJ1(this, false)};
+                btns[1].textContent = "101100₂"; btns[1].onclick = function(){checkJ1(this, false)};
+                btns[2].textContent = "100101₂"; btns[2].onclick = function(){checkJ1(this, true)};
+            } else if(j1_cur === 2) { // 14 -> 1110 (true), 1010 (false), 1100 (false)
+                btns[0].textContent = "1110₂"; btns[0].onclick = function(){checkJ1(this, true)};
+                btns[1].textContent = "1010₂"; btns[1].onclick = function(){checkJ1(this, false)};
+                btns[2].textContent = "1100₂"; btns[2].onclick = function(){checkJ1(this, false)};
+            } else {
+                btns[0].textContent = "11001₂"; btns[0].onclick = function(){checkJ1(this, false)};
+                btns[1].textContent = "10101₂"; btns[1].onclick = function(){checkJ1(this, true)};
+                btns[2].textContent = "10011₂"; btns[2].onclick = function(){checkJ1(this, false)};
+            }
+            
+            btns.forEach(b => {b.disabled = false; b.style.background="";});
+            document.getElementById('j1_fb').className = "q-fb";
+            document.getElementById('j1_retry').style.display = "none";
+        }
+
+        // --- Juego 2: Descifra el Mensaje ---
+        function checkJ2() {
+            let l1 = document.getElementById('j2-1').value.toUpperCase();
+            let l2 = document.getElementById('j2-2').value.toUpperCase();
+            let l3 = document.getElementById('j2-3').value.toUpperCase();
+            let l4 = document.getElementById('j2-4').value.toUpperCase();
+            let fb = document.getElementById('j2_fb');
+            
+            if(l1 === 'H' && l2 === 'O' && l3 === 'L' && l4 === 'A') {
+                fb.textContent = "✅ ¡Mensaje descifrado: HOLA!";
+                fb.className = "q-fb show good";
+            } else {
+                fb.textContent = "❌ Hay errores. Revisa la tabla.";
+                fb.className = "q-fb show bad";
+            }
+        }
+
+        // --- Juego 3: Construye el Número ---
+        let j3_sum = 0;
+        let j3_target = 22;
+        function toggleBit(el, val) {
+            let bitDiv = el.querySelector('.bit-val');
+            if(el.classList.contains('active')) {
+                el.classList.remove('active');
+                bitDiv.textContent = "0";
+                j3_sum -= val;
+            } else {
+                el.classList.add('active');
+                bitDiv.textContent = "1";
+                j3_sum += val;
+            }
+            document.getElementById('j3-sum').textContent = j3_sum;
+            checkJ3();
+        }
+
+        function checkJ3() {
+            let fb = document.getElementById('j3_fb');
+            if(j3_sum === j3_target) {
+                fb.textContent = "✅ ¡Excelente! Has construido el número " + j3_target;
+                fb.className = "q-fb show good";
+                document.getElementById('j3-sum').style.color = "#2d8659";
+                document.getElementById('j3_retry').style.display = "block";
+            } else {
+                fb.className = "q-fb";
+                document.getElementById('j3-sum').style.color = "var(--naranja)";
+                document.getElementById('j3_retry').style.display = "none";
+            }
+        }
+
+        function resetJ3() {
+            j3_target = Math.floor(Math.random() * 30) + 2; // Random between 2 and 31
+            j3_sum = 0;
+            document.getElementById('j3-target').textContent = j3_target;
+            document.getElementById('j3-sum').textContent = "0";
+            document.getElementById('j3-sum').style.color = "var(--naranja)";
+            document.getElementById('j3_fb').className = "q-fb";
+            document.getElementById('j3_retry').style.display = "none";
+            
+            // Reset all bit boxes
+            let boxes = document.querySelectorAll('.bit-box');
+            boxes.forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.bit-val').textContent = "0";
+            });
+        }
+
+        // --- Juego 4: ¿Computadora o Humano? ---
+        let j4_items = [
+            {n: "10110", t: "Binario"},
+            {n: "45", t: "Decimal"},
+            {n: "1F3", t: "Hexadecimal"},
+            {n: "A2B", t: "Hexadecimal"},
+            {n: "100101", t: "Binario"},
+            {n: "89", t: "Decimal"}
+        ];
+        let j4_cur = 0;
+
+        function checkJ4(btn, type) {
+            let fb = document.getElementById('j4_fb');
+            let btns = btn.parentElement.querySelectorAll('.game-btn');
+            btns.forEach(b => b.disabled = true);
+            
+            if(j4_items[j4_cur].t === type) {
+                btn.style.background = "#2d8659";
+                fb.textContent = "✅ ¡Correcto! Es " + type;
+                fb.className = "q-fb show good";
+                document.getElementById('j4_retry').style.display = "block";
+            } else {
+                btn.style.background = "var(--rojo)";
+                fb.textContent = "❌ Incorrecto, fíjate en los símbolos.";
+                fb.className = "q-fb show bad";
+                setTimeout(() => {
+                    btns.forEach(b => {b.disabled = false; b.style.background="";});
+                    fb.className = "q-fb";
+                }, 1500);
+            }
+        }
+
+        function nextJ4() {
+            j4_cur = (j4_cur + 1) % j4_items.length;
+            document.getElementById('j4-num').textContent = j4_items[j4_cur].n;
+            let btns = document.querySelectorAll('#j4-num + .game-grid .game-btn');
+            btns.forEach(b => {b.disabled = false; b.style.background="";});
+            document.getElementById('j4_fb').className = "q-fb";
+            document.getElementById('j4_retry').style.display = "none";
+        }
+    </script>
+</body>
+</html>
